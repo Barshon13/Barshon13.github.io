@@ -47,6 +47,44 @@
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What Excel work do you do?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Data cleaning and reporting: I remove duplicates, fix inconsistent names and dates, convert text prices back to numbers, organise data into tidy Excel Tables, and build region- and product-level summaries with SUMIFS and PivotTables. For repeat files I build Power Query cleaning that refreshes in one click. Full dashboards and client-ready VBA automation are on my roadmap — available as each portfolio project is finished, never oversold before then."}
+    },
+    {
+      "@type": "Question",
+      "name": "How fast will my file be ready?",
+      "acceptedAnswer": {"@type": "Answer", "text": "On Fiverr, delivery is 3 days for a single file, 5 days for up to 10,000 rows, and 7 days for the largest package — the exact turnaround depends on the package you choose. Message me before ordering so I can confirm the scope and the timeline for your file."}
+    },
+    {
+      "@type": "Question",
+      "name": "What do you need from me to start?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Your file, and a short note on what the finished report should look like — which totals, which breakdowns, and what you'll use it for. If the file repeats every week or month, say so: I'll set it up as a one-click Power Query refresh instead of a one-off clean."}
+    },
+    {
+      "@type": "Question",
+      "name": "What file formats do you work with?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Excel files (.xlsx and .xls), CSV files, and Google Sheets. You get the cleaned file back in the same format it arrived in, as a structured Excel Table with a short log of everything that changed."}
+    },
+    {
+      "@type": "Question",
+      "name": "Power Query or VBA — which do I need?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Power Query, if your file repeats: it re-cleans the next file with one Refresh and needs no macros. VBA, if you want a one-click routine that does several steps at once. My reliable one-click method today is Power Query Refresh; my VBA toolbox is built and still being tested, and VBA automation becomes a service once that testing is done."}
+    },
+    {
+      "@type": "Question",
+      "name": "How do I know the totals are right?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Every total is re-checked against the source data before delivery, and the summary is built with live formulas — SUMIFS and PivotTables — so the numbers can be traced, not just trusted. Where a value can't be verified, I flag it instead of hiding it: in my 10K practice file, an XLOOKUP price check flagged 104 mismatched prices rather than silently correcting them."}
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -352,6 +390,21 @@
   .footer-inner{display:flex; flex-wrap:wrap; gap:10px 26px; align-items:center; justify-content:space-between; font-size:13.5px; color:var(--muted)}
   .footer-inner .mono{font-size:13px}
 
+  /* ---------- Guides ---------- */
+  .guides-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  @media (max-width:900px){ .guides-grid{grid-template-columns:1fr} }
+  .guide-card{display:block; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg); padding:22px 24px; text-decoration:none}
+  .guide-card:hover{border-color:var(--green)}
+  .guide-card .kicker{font-family:"JetBrains Mono",monospace; font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--green-ink); display:block; margin-bottom:8px}
+  .guide-card h3{font-size:18px; font-weight:800; margin-bottom:6px; color:var(--ink)}
+  .guide-card p{margin:0; font-size:14.5px; color:var(--ink-2)}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:760px}
+  .faq details{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md); padding:18px 20px; margin-bottom:10px}
+  .faq summary{cursor:pointer; font-weight:700; font-size:16px; font-family:"Archivo",sans-serif; color:var(--ink)}
+  .faq details p{margin:10px 0 0; color:var(--ink-2); font-size:15px}
+
   /* ---------- Small screens: tables reflow instead of scrolling ---------- */
   @media (max-width:640px){
     .badge{white-space:normal}
@@ -378,6 +431,7 @@
       <a href="#about">About</a>
       <a href="#services">Services</a>
       <a href="#work">Work</a>
+      <a href="#guides">Guides</a>
       <a href="#skills">Skills</a>
       <a href="#journey">Journey</a>
       <a class="nav-cta" href="#contact">Work with me</a>
@@ -427,7 +481,7 @@
           <div class="proof-stat"><b>104</b><span>Price mismatches flagged, not hidden</span></div>
         </div>
         <p class="proof-note">Mess fixed first, duplicates removed second — that's how 10,150 rows become exactly 8,130. Every figure below is from the finished, re-checked file.</p>
-        <a class="work-link" href="#work">View the full case study
+        <a class="work-link" href="/case-study-10k-sales-rows-cleaned.html">View the full case study
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </aside>
@@ -673,6 +727,44 @@
     </div>
   </section>
 
+  <!-- ================= GUIDES ================= -->
+  <section id="guides">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag-label">Guides</span>
+        <h2>Excel guides — learn the process</h2>
+        <p>Short, practical guides written from the same cleaning process behind the portfolio above. No fluff, no invented numbers — each one uses the verified results of the 10K project.</p>
+      </div>
+      <div class="guides-grid">
+        <a class="guide-card" href="/remove-duplicates-excel.html">
+          <span class="kicker">Guide</span>
+          <h3>Remove Duplicates in Excel</h3>
+          <p>Clean the mess first, then dedupe — the order that lands on exactly 8,130 rows.</p>
+        </a>
+        <a class="guide-card" href="/clean-messy-data-power-query.html">
+          <span class="kicker">Guide</span>
+          <h3>Clean Messy Data with Power Query</h3>
+          <p>Five steps, then Refresh re-cleans the next file in one click.</p>
+        </a>
+        <a class="guide-card" href="/xlookup-excel-guide.html">
+          <span class="kicker">Guide</span>
+          <h3>XLOOKUP in Excel</h3>
+          <p>The syntax, the "Not found" argument, and a price check that flagged 104 rows.</p>
+        </a>
+        <a class="guide-card" href="/pivottable-summary-excel.html">
+          <span class="kicker">Guide</span>
+          <h3>PivotTable Summary in Excel</h3>
+          <p>Rows, values and filters — revenue by region and product from 8,130 clean rows.</p>
+        </a>
+        <a class="guide-card" href="/case-study-10k-sales-rows-cleaned.html">
+          <span class="kicker">Case study</span>
+          <h3>10K Sales Rows Cleaned</h3>
+          <p>The full project: 10,150 messy rows to 8,130 clean, every total verified.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= SKILLS ================= -->
   <section id="skills">
     <div class="wrap">
@@ -748,6 +840,43 @@
     </div>
   </section>
 
+  <!-- ================= FAQ ================= -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag-label">FAQ</span>
+        <h2>Questions buyers ask</h2>
+        <p>Straight answers, no sales talk. If your question isn't here, message me on Fiverr before ordering.</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>What Excel work do you do?</summary>
+          <p>Data cleaning and reporting: I remove duplicates, fix inconsistent names and dates, convert text prices back to numbers, organise data into tidy Excel Tables, and build region- and product-level summaries with SUMIFS and PivotTables. For repeat files I build Power Query cleaning that refreshes in one click. Full dashboards and client-ready VBA automation are on my roadmap — available as each portfolio project is finished, never oversold before then.</p>
+        </details>
+        <details>
+          <summary>How fast will my file be ready?</summary>
+          <p>On Fiverr, delivery is 3 days for a single file, 5 days for up to 10,000 rows, and 7 days for the largest package — the exact turnaround depends on the package you choose. Message me before ordering so I can confirm the scope and the timeline for your file.</p>
+        </details>
+        <details>
+          <summary>What do you need from me to start?</summary>
+          <p>Your file, and a short note on what the finished report should look like — which totals, which breakdowns, and what you'll use it for. If the file repeats every week or month, say so: I'll set it up as a one-click Power Query refresh instead of a one-off clean.</p>
+        </details>
+        <details>
+          <summary>What file formats do you work with?</summary>
+          <p>Excel files (.xlsx and .xls), CSV files, and Google Sheets. You get the cleaned file back in the same format it arrived in, as a structured Excel Table with a short log of everything that changed.</p>
+        </details>
+        <details>
+          <summary>Power Query or VBA — which do I need?</summary>
+          <p>Power Query, if your file repeats: it re-cleans the next file with one Refresh and needs no macros. VBA, if you want a one-click routine that does several steps at once. My reliable one-click method today is Power Query Refresh; my VBA toolbox is built and still being tested, and VBA automation becomes a service once that testing is done.</p>
+        </details>
+        <details>
+          <summary>How do I know the totals are right?</summary>
+          <p>Every total is re-checked against the source data before delivery, and the summary is built with live formulas — SUMIFS and PivotTables — so the numbers can be traced, not just trusted. Where a value can't be verified, I flag it instead of hiding it: in my 10K practice file, an XLOOKUP price check flagged 104 mismatched prices rather than silently correcting them.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= CONTACT ================= -->
   <div class="wrap">
     <div class="contact" id="contact">
@@ -771,7 +900,7 @@
 <footer class="site">
   <div class="wrap footer-inner">
     <span>© 2026 Barshon H. — Excel Data Analyst</span>
-    <span class="mono">barshon.me · Built for GitHub Pages · Single static HTML file</span>
+    <span class="mono">barshon.me · Built for GitHub Pages</span>
     <span>B.Sc. Mathematics, Govt. Michael Madhusudan College, Jashore</span>
   </div>
 </footer>
@@ -838,7 +967,7 @@
         }
       });
     }, { rootMargin: '-35% 0px -55% 0px' });
-    ['about','services','work','skills','journey'].forEach(function(id){
+    ['about','services','work','guides','skills','journey','faq'].forEach(function(id){
       var el = document.getElementById(id);
       if (el) obs.observe(el);
     });

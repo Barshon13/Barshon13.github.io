@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Remove duplicates in Excel the safe way: clean the mess first, then dedupe. Steps, the hidden-duplicate trap, and a 10,150-row example checked to 8,130." />
+<link rel="canonical" href="https://barshon.me/remove-duplicates-excel.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="barshon.me" />
+<meta property="og:title" content="Remove Duplicates in Excel (Without Losing Real Rows)" />
+<meta property="og:description" content="Remove duplicates in Excel the safe way: clean the mess first, then dedupe. Steps, the hidden-duplicate trap, and a 10,150-row example checked to 8,130." />
+<meta property="og:url" content="https://barshon.me/remove-duplicates-excel.html" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Remove Duplicates in Excel (Without Losing Real Rows)" />
+<meta name="twitter:description" content="Remove duplicates in Excel the safe way: clean the mess first, then dedupe. Steps, the hidden-duplicate trap, and a 10,150-row example checked to 8,130." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23107c41'/%3E%3Ctext x='32' y='45' font-family='Arial,Helvetica,sans-serif' font-size='38' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E" />
+<title>Remove Duplicates in Excel (Without Losing Real Rows)</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Remove Duplicates in Excel (Without Losing Real Rows)",
+  "description": "Remove duplicates in Excel the safe way: clean the mess first, then dedupe. Steps, the hidden-duplicate trap, and a 10,150-row example checked to 8,130.",
+  "author": {"@type": "Person", "name": "Barshon Hossain", "url": "https://barshon.me/"},
+  "datePublished": "2026-11-23",
+  "dateModified": "2026-11-23",
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://barshon.me/remove-duplicates-excel.html"}
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f7f8f7;--bg-2:#eef1ee;--surface:#ffffff;--surface-2:#f0f3f0;--ink:#131a15;--ink-2:#3d4a40;--muted:#68766c;--line:#dde3dd;--line-strong:#c8d2c8;--green:#107c41;--green-dark:#0b5c30;--green-soft:#e2f1e7;--green-ink:#0a4d29;--amber:#9a6b12;--amber-soft:#fbf0d3;--red-soft:#fdecec;--red-ink:#8f2f2f;--shadow:0 16px 40px rgba(19,40,24,.08),0 2px 8px rgba(19,40,24,.05);--radius-lg:20px;--radius-md:14px;--max:860px}
+  @media (prefers-color-scheme:dark){:root{--bg:#0d120e;--bg-2:#111711;--surface:#161e17;--surface-2:#1b261c;--ink:#edf3ed;--ink-2:#c3d0c4;--muted:#93a396;--line:#263326;--line-strong:#354735;--green:#2fbb71;--green-dark:#2fbb71;--green-soft:#173626;--green-ink:#8fe3b3;--amber:#e4b95a;--amber-soft:#332a12;--red-soft:#3a1e1e;--red-ink:#f0a3a3;--shadow:0 16px 40px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.25)}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:"Archivo","Inter",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.15;margin:0}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+  a{color:var(--green-dark);text-decoration-thickness:1.5px;text-underline-offset:3px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  header.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;gap:18px;padding:13px 0}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);margin-right:auto}
+  .brand-mark{width:38px;height:38px;border-radius:10px;background:var(--green);color:#fff;display:grid;place-items:center;font-family:"Archivo",sans-serif;font-weight:900;font-size:19px;flex:none}
+  .brand-text{line-height:1.15}.brand-text strong{font-family:"Archivo",sans-serif;font-size:17px;display:block}.brand-text span{font-size:12px;color:var(--muted);font-family:"JetBrains Mono",monospace}
+  nav.links{display:flex;gap:4px;flex-wrap:wrap}
+  nav.links a{color:var(--ink-2);text-decoration:none;font-size:14px;font-weight:600;padding:8px 11px;border-radius:999px}
+  nav.links a:hover,nav.links a.active{background:var(--green-soft);color:var(--green-ink)}
+  .nav-cta{background:var(--ink);color:var(--bg)!important;padding:9px 16px!important}
+  .nav-cta:hover{background:var(--green)!important;color:#fff!important}
+  @media (max-width:760px){nav.links a:not(.nav-cta){display:none}}
+  .crumbs{font-size:13.5px;color:var(--muted);margin:26px 0 6px}
+  .crumbs a{color:var(--muted)}
+  article{padding:10px 0 8px}
+  article h1{font-size:clamp(32px,5.4vw,48px);font-weight:900;margin:6px 0 14px;max-width:22ch}
+  .lede{font-size:18px;color:var(--ink-2);max-width:60ch;margin:0 0 10px}
+  .lede strong{color:var(--ink)}
+  .meta-line{font-size:13.5px;color:var(--muted);margin:0 0 26px}
+  article h2{font-size:clamp(23px,3.6vw,29px);font-weight:800;margin:38px 0 10px}
+  article h3{font-size:19px;font-weight:800;margin:26px 0 8px}
+  article p{color:var(--ink-2);margin:0 0 14px;max-width:68ch}
+  article p strong,article li strong{color:var(--ink)}
+  article ul,article ol{color:var(--ink-2);margin:0 0 16px;padding-left:22px;display:grid;gap:9px;max-width:68ch}
+  article ol.steps{counter-reset:step;list-style:none;padding-left:0;display:grid;gap:14px}
+  article ol.steps li{counter-increment:step;display:flex;gap:13px}
+  article ol.steps li::before{content:counter(step);flex:none;width:27px;height:27px;border-radius:9px;background:var(--green-soft);color:var(--green-ink);font-family:"JetBrains Mono",monospace;font-size:13.5px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+  .callout{background:var(--green-soft);border-radius:var(--radius-md);padding:18px 20px;margin:22px 0}
+  .callout h3{margin:0 0 8px;color:var(--green-ink)}
+  .callout p{color:var(--ink-2);margin:0 0 10px}.callout p:last-child{margin-bottom:0}
+  .warn{background:var(--amber-soft);border-radius:var(--radius-md);padding:18px 20px;margin:22px 0}
+  .warn h3{margin:0 0 8px}
+  .warn p{margin:0 0 10px}.warn p:last-child{margin-bottom:0}
+  code{font-family:"JetBrains Mono",monospace;font-size:.88em;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+  pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);padding:16px 18px;overflow-x:auto;margin:0 0 16px}
+  pre code{background:none;border:none;padding:0;font-size:13.5px;line-height:1.55}
+  .table-scroll{overflow-x:auto;margin:0 0 18px}
+  table.data{border-collapse:collapse;width:100%;min-width:480px;font-size:14.5px}
+  table.data caption{text-align:left;font-size:12.5px;color:var(--muted);padding-bottom:8px}
+  table.data th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--line-strong);padding:9px 10px;white-space:nowrap}
+  table.data td{border-bottom:1px solid var(--line);padding:9px 10px;color:var(--ink-2)}
+  table.data td.num,table.data th.num{text-align:right;font-family:"JetBrains Mono",monospace;font-size:13.5px}
+  .related{margin:34px 0 8px;border-top:1px solid var(--line);padding-top:24px}
+  .related h2{margin-top:0}
+  .related-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:640px){.related-grid{grid-template-columns:1fr}}
+  .related a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);padding:16px 18px;text-decoration:none}
+  .related a b{display:block;font-family:"Archivo",sans-serif;font-size:16px;color:var(--ink);margin-bottom:3px}
+  .related a span{font-size:13.5px;color:var(--muted)}
+  .cta-box{margin:30px 0 8px;background:var(--green-dark);color:#eaf6ee;border-radius:20px;padding:28px}
+  .cta-box h2{color:#fff;margin:0 0 10px}
+  .cta-box p{color:#cfe8d6;margin:0 0 18px}
+  .btn{display:inline-flex;align-items:center;gap:9px;border-radius:12px;padding:13px 20px;font-weight:700;font-size:15px;text-decoration:none;background:#fff;color:#0b3d21}
+  footer.site{padding:30px 0 44px;margin-top:26px}
+  .footer-inner{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;justify-content:space-between;font-size:13.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/" aria-label="Barshon — home">
+      <span class="brand-mark">B</span>
+      <span class="brand-text"><strong>Barshon</strong><span>barshon.me</span></span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="/#about">About</a>
+      <a href="/#services">Services</a>
+      <a href="/#work">Work</a>
+      <a href="/#guides">Guides</a>
+      <a href="/#faq">FAQ</a>
+      <a class="nav-cta" href="/#contact">Work with me</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> / <a href="/#guides">Guides</a> / Remove Duplicates in Excel</p>
+
+  <article>
+    <h1>Remove duplicates in Excel without losing real rows</h1>
+    <p class="lede">Excel's Remove Duplicates button is fast — and it is also the easiest way to delete rows you needed. The safe order is simple: <strong>copy the file, clean the mess, then dedupe, then check the totals.</strong> Here is the full process, with a real 10,150-row example.</p>
+    <p class="meta-line">Guide · 23 November 2026 · ~3 min read · By Barshon Hossain, Excel Data Analyst</p>
+
+    <h2>Why duplicates hide</h2>
+    <p>Duplicates are rarely exact copies. The same sale can appear as " Dhaka" and "Dhaka", "notebook" and "Notebook", or with the date written as 05/01/2026 in one row and 2026-01-05 in the next. Excel treats each spelling as a different value, so Remove Duplicates leaves them all in place — and a PivotTable built on that file splits one region into two.</p>
+    <p>That is why the order matters more than the button. <strong>Clean first, dedupe second.</strong></p>
+
+    <h2>The safe order — five steps</h2>
+    <ol class="steps">
+      <li><span><strong>Work on a copy.</strong> Never dedupe the only copy of a file. Save a copy, dedupe the copy, and keep the original untouched — if the result looks wrong, you can start again instead of guessing.</span></li>
+      <li><span><strong>Clean the mess first.</strong> Remove extra spaces with TRIM, fix the casing with PROPER (or Power Query's Capitalize Each Word), and put every date in one format. Only when "Dhaka" is spelled one way everywhere can Excel recognise the duplicates.</span></li>
+      <li><span><strong>Turn text numbers into real numbers.</strong> Prices stored as text don't add up and can't be checked against a price list. Change the column to a number type first — in Power Query, that is one click on the column's type icon.</span></li>
+      <li><span><strong>Data → Remove Duplicates.</strong> Click inside the table, go to the Data tab, and choose Remove Duplicates. Tick the columns that together define "the same record" — usually all of them — make sure "My data has headers" is ticked, and click OK. Excel tells you how many duplicate values it removed and how many unique values remain. Write both numbers down.</span></li>
+      <li><span><strong>Check the totals.</strong> Before you dedupe, note the row count and the total units and revenue. After, note them again. The row count should fall, and the totals should fall only by the value of the rows you removed. If revenue drops by far more than the duplicates were worth, stop — something real was deleted.</span></li>
+    </ol>
+
+    <div class="callout">
+      <h3>Worked example — 10,150 rows to 8,130</h3>
+      <p>In a practice sales file I cleaned, 10,150 messy rows became 8,130 clean rows. Only 51 of the last 150 rows were exact duplicates — most of the extra rows were the same sales written with different spacing, casing or date formats. If I had pressed Remove Duplicates first, those disguised copies would have survived, and the PivotTable would still have split regions in two.</p>
+      <p><strong>Clean first, dedupe second — that order is the whole lesson.</strong></p>
+    </div>
+
+    <h2>Three mistakes to avoid</h2>
+    <ul>
+      <li><strong>Deduping before cleaning.</strong> The button can only find duplicates Excel can see. A leading space makes two identical rows look different.</li>
+      <li><strong>Deduping on the wrong columns.</strong> If you tick only Product, two different orders for the same product look like one duplicate. Tick the columns that together make a record unique — usually all of them.</li>
+      <li><strong>No backup.</strong> Without the original file, a bad dedupe can't be undone. Keep the original until the totals check out.</li>
+    </ul>
+
+    <h2>When Remove Duplicates isn't enough</h2>
+    <p>For a file you clean once, the button is fine. For a file that arrives every week or month, do the same steps in <a href="/clean-messy-data-power-query.html">Power Query</a> instead: the steps are recorded, and the next file is cleaned with one Refresh. The rule stays the same either way — clean first, dedupe second, check the totals.</p>
+
+    <div class="related">
+      <h2>Keep reading</h2>
+      <div class="related-grid">
+        <a href="/clean-messy-data-power-query.html"><b>Clean Messy Data with Power Query</b><span>Five steps, then Refresh re-cleans the next file in one click.</span></a>
+        <a href="/pivottable-summary-excel.html"><b>PivotTable in Excel: Build a Summary</b><span>Rows, values and filters — revenue by region and product.</span></a>
+        <a href="/xlookup-excel-guide.html"><b>XLOOKUP in Excel: A Beginner's Guide</b><span>The syntax, the "Not found" argument, and a real price check.</span></a>
+        <a href="/case-study-10k-sales-rows-cleaned.html"><b>10K Sales Rows Cleaned — Case Study</b><span>The full project: 10,150 messy rows to 8,130 clean, verified.</span></a>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <h2>Got a messy file of your own?</h2>
+      <p>Send it over and I'll return it clean, checked, and ready to use — with a short log of everything that changed.</p>
+      <a class="btn" href="https://www.fiverr.com/hossainbarshon" target="_blank" rel="noopener noreferrer">Hire me on Fiverr</a>
+    </div>
+  </article>
+</main>
+
+<footer class="site">
+  <div class="wrap footer-inner">
+    <span>© 2026 Barshon H. — Excel Data Analyst</span>
+    <span class="mono">barshon.me · Built for GitHub Pages</span>
+    <span>B.Sc. Mathematics, Govt. Michael Madhusudan College, Jashore</span>
+  </div>
+</footer>
+
+</body>
+</html>
